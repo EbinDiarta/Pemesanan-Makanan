@@ -1,6 +1,8 @@
 import time
 import os
 from services.penyimpanan import Penyimpanan
+import hashlib
+import hmac
 class Login():
     def __init__(self, aplikasi):
         self.__users = []
@@ -13,6 +15,35 @@ class Login():
     @property
     def get_users(self):
         return self.__users
+    
+    def hash_password(self, password):
+        salt = os.urandom(16)
+
+        hashed = hashlib.pbkdf2_hmac(
+            'sha256',
+            password.encode('utf-8'),
+            salt,
+            600000
+        )
+
+        return salt.hex() + ":" + hashed.hex()
+    
+    def verifikasi_password(self, password, password_hash):
+        salt, hash_asli = password_hash.split(":", 1)
+
+        salt = bytes.fromhex(salt)
+
+        hash_baru = hashlib.pbkdf2_hmac(
+            'sha256',
+            password.encode('utf-8'),
+            salt,
+            600000
+        )
+
+        return hmac.compare_digest(
+            hash_baru.hex(),
+            hash_asli
+        )
     
     def cek_akun(self):
         print("=" * 50)
@@ -77,7 +108,7 @@ class Login():
                 if username == i['username']:
                     data_akun = True
                     
-                    if password == i['password']:
+                    if self.verifikasi_password(password, i['password']):
                         if i['role'] == 'admin':  
                             os.system('cls' if os.name == 'nt' else 'clear')  
                             self.objek_apk.admin()
@@ -107,9 +138,10 @@ class Login():
         print("  Akun berhasil didaftarkan!")
         print("=" * 40)
 
+        password_hash = self.hash_password(pw)
         user = {
             'username': nama,
-            'password': pw,
+            'password': password_hash,
             'role': 'pelanggan'
         }
         

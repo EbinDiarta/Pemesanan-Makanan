@@ -1,4 +1,3 @@
 username,password,role
-admin,admin123,admin
-tamu,tamu123,pelanggan
-blazz,blazz,pelanggan
+admin,2ec21b9b63c7926664b9ff7607f8f391:391479bce7f3d77bff134921888ebb120b77a429574f22f8cee250a4990a7306,admin
+tamu,80876150bd63eae8865d71380d7b3e5c:3add0909033331811d449fc5b7bbbff711c1553512f9eaebe99e2d8bd4e05a8d,pelanggan
