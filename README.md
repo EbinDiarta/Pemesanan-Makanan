@@ -15,3 +15,9 @@ Aplikasi pengelolaan restoran berbasis Python menggunakan konsep Object-Oriented
 - Python 3
 - Object-Oriented Programming
 - CSV
+
+## Team
+- Yuni Rodear
+- Ebin Diarta Pratama
+- Iftikhar Syarif
+  
