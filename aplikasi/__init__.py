@@ -1,0 +1,1 @@
+from .aplikasi import Aplikasi
