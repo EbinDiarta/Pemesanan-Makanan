@@ -231,12 +231,12 @@ class Pesanan():
             print("Pilihan harus berupa angka")
             return
         for i in self.__pesanan:
-            if hapus == i["Id_Pesanan"]:
-                if i["Status_Pembayaran"] == "Lunas":
+            if hapus == i['Id_Pesanan']:
+                if i['Status_Pembayaran'] == 'Lunas':
                     print("Pesanan sudah dibayar dan tidak dapat dihapus!")
                     return
             
-                for nomor, menu in enumerate(i["Daftar_Menu"], 1):
+                for nomor, menu in enumerate(i['Daftar_Menu'], 1):
                     print(f"{nomor}. {menu['Menu']} - {menu['Jumlah']}")
 
                 try:
@@ -245,20 +245,20 @@ class Pesanan():
                     print("Pilihan harus berupa angka")
                     return
                 
-                if 1 <= pilihan <= len(i["Daftar_Menu"]):
-                    pesanann = i["Daftar_Menu"][pilihan -1]
+                if 1 <= pilihan <= len(i['Daftar_Menu']):
+                    pesanann = i['Daftar_Menu'][pilihan -1]
                     
                     for m in self.ambil_menu():
-                        if m["Nama_Menu"] == pesanann["Menu"]:
-                            m["Stok"] += int(pesanann["Jumlah"])
+                        if m['Nama_Menu'] == pesanann['Menu']:
+                            m['Stok'] += int(pesanann['Jumlah'])
                             break
                     else:
                         print("Data menu tidak ada")
                         return
                     
-                    i["Daftar_Menu"].pop(pilihan - 1)
+                    i['Daftar_Menu'].pop(pilihan - 1)
 
-                    if not i["Daftar_Menu"]:
+                    if not i['Daftar_Menu']:
                         self.__pesanan.remove(i)
 
                     print("Menu berhasil dihapus!")
@@ -271,6 +271,6 @@ class Pesanan():
     def daftar_pesanan(self):
         print("Daftar Pesanan")
         for no, i in enumerate(self.__pesanan, 1):
-            print(f" {no} - {i["Id_Pesanan"]}")
+            print(f" {no} - {i['Id_Pesanan']}")
             
 

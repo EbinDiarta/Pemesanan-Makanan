@@ -95,11 +95,11 @@ class Menu():
         data = self.get_menu
         
         if 1 <= cari <= len(data):
-                print(f"Nama Menu: {data[cari - 1 ]["Nama_Menu"]}")
-                print(f"Harga: {data[cari - 1 ]["Harga"]}")
-                print(f"Kategori: {data[cari - 1 ]["Kategori"]}")
-                print(f"Jumlah Stok: {data[cari - 1 ]["Stok"]}")
-                
+                print(f"Nama Menu: {data[cari - 1 ]['Nama_Menu']}")
+                print(f"Harga: {data[cari - 1 ]['Harga']}")
+                print(f"Kategori: {data[cari - 1 ]['Kategori']}")
+                print(f"Jumlah Stok: {data[cari - 1 ]['Stok']}")
+
                 return
             
         print("Menu tidak ada")
@@ -109,11 +109,11 @@ class Menu():
         search = input("Masukkan menu yang mau diganti: ").strip().title()
         print("-" * 50 )
         for i in self.__DaftarMenu:
-            if search == i["Nama_Menu"]:
+            if search == i['Nama_Menu']:
                 while True:
                     try:
-                        i["Nama_Menu"] = input("Masukan nama menu: ").strip().title()
-                        if not i["Nama_Menu"]:
+                        i['Nama_Menu'] = input("Masukan nama menu: ").strip().title()
+                        if not i['Nama_Menu']:
                             raise ValueError ("Nama menu tidak boleh kosong")
                         else:
                             break
@@ -128,7 +128,7 @@ class Menu():
                             print("Kategori tidak valid")
                             continue
 
-                        i["Kategori"] = kategori
+                        i['Kategori'] = kategori
                         break
                     except ValueError as e:
                         print(e)
@@ -140,7 +140,7 @@ class Menu():
                         if harga_baru < 0:
                             print("Harga tidak boleh negatif")
                             continue
-                        i["Harga"] = harga_baru
+                        i['Harga'] = harga_baru
                         break
                     
                     except ValueError:
@@ -155,7 +155,7 @@ class Menu():
                             print("Stok tidak boleh negatif")
                             continue
 
-                        i["Stok"] = stok_baru
+                        i['Stok'] = stok_baru
                         break
 
                     except ValueError:
@@ -170,7 +170,7 @@ class Menu():
         print("-" * 50 )
 
         for i in self.__DaftarMenu:
-            if hapus == i["Nama_Menu"]:
+            if hapus == i['Nama_Menu']:
                 self.__DaftarMenu.remove(i)
                 print("Berhasil Dihapus")
                 return

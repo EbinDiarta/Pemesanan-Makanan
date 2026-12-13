@@ -126,6 +126,7 @@ class Login():
                 
     
     def daftar_akun(self):
+        self.objek_apk.objek_penyimpanan.load_users()
         os.system('cls' if os.name == 'nt' else 'clear') 
         print("\n" + "=" * 40)
         print("             PENDAFTARAN AKUN")
