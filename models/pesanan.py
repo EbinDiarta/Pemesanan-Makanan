@@ -1,7 +1,7 @@
 import random
 from harga.hitungpesanan import HitungHargaPesanan
 class Pesanan():
-    def __init__(self, makanan,):
+    def __init__(self, makanan):
         self.makanan = makanan
         self.__pesanan =[]
         self.harga = HitungHargaPesanan(self, self.makanan)
