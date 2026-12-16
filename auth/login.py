@@ -75,6 +75,7 @@ class Login():
     
     
     def cek_login(self):
+        self.objek_apk.objek_penyimpanan.load_users()
         os.system('cls' if os.name == 'nt' else 'clear')  
         while True:
             print("=" * 50)

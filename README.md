@@ -1,4 +1,3 @@
-
 # Blazz Resto
 
 Aplikasi pengelolaan restoran berbasis Python menggunakan konsep Object-Oriented Programming (OOP).
